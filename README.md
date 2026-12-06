@@ -50,6 +50,7 @@ Output files (all in `results/`):
 | `tuning_knn_shared_metric.csv` | Validation macro-F1 for every k tried |
 | `experiment_log_shared.csv` | One row per run |
 | `fig1_test_macro_f1.png` | **Figure 1:** test macro-F1 per model with 95% bootstrap CIs |
+| `fig2_confusion_matrice` | **Figure 2:** per-type confusion matrix for the final Random Forest on the test set |
 | `environment.txt` | Library versions used |
 
 The tuning notebooks are `notebooks/majorityClass&KNNbenchmark.ipynb` (original kNN and majority work, lenient metric, split seed 727) and `notebooks/randomForestBenchmark.ipynb` (Random Forest tuning, seed 523). Run all cells in order. `notebooks/EDA.ipynb` has the exploratory plots.
@@ -83,11 +84,11 @@ Small differences (in the third decimal place) can come from library versions. C
 ## Repository layout
 
 ```text
-README.md, requirements.txt, reproduce.py
+README.md, requirements.txt, reproduce.py, make_confusion.py
 data/        pokemon_data.json
 notebooks/   EDA.ipynb, majorityClass&KNNbenchmark.ipynb, randomForestBenchmark.ipynb
 src/         import_database.py, shared_evaluation.py, make_figure.py
-results/     written by reproduce.py
+results/     written by reproduce.py, make_confusion.py
 ```
 
 Run every command from the repository root.
