@@ -28,9 +28,7 @@ pip install -r requirements.txt
 
 From the repository root:
 
-```bash
 python reproduce.py
-```
 
 This runs two scripts in order: `src/shared_evaluation.py` (all models, one split, one metric, bootstrap CIs, ablation) and `src/make_figure.py` (Figure 1). You can also run them separately in that order.
 
@@ -60,21 +58,24 @@ The tuning notebooks are `notebooks/majorityClass&KNNbenchmark.ipynb` (original 
 
 A successful run prints the step progress and ends with the main table (columns: comparison, point_estimate, ci95_low, ci95_high):
 
-```text
 [1/2] src/shared_evaluation.py: Evaluate majority, kNN and Random Forest; bootstrap CIs; ablation
-      done in [N]s
+      ...
+      done in 161s
+
 [2/2] src/make_figure.py: Draw Figure 1 (test macro-F1 with 95% CI)
-      done in [N]s
+Saved results\fig1_test_macro_f1.png
+      done in 5s
 
 Main results (test macro-F1 and 95% bootstrap CI):
-Majority class                              [value]  [low]  [high]
-kNN                                         [value]  [low]  [high]
-Random Forest (final)                       [value]  [low]  [high]
-Random Forest (final) minus kNN             [value]  [low]  [high]
-Random Forest (final) minus Majority class  [value]  [low]  [high]
-kNN minus Majority class                    [value]  [low]  [high]
+                                comparison  point_estimate  ci95_low  ci95_high
+                            Majority class          0.0187    0.0136     0.0238
+                                       kNN          0.1542    0.1056     0.1965
+                     Random Forest (final)          0.2569    0.1980     0.3010
+           Random Forest (final) minus kNN          0.1027    0.0489     0.1485
+Random Forest (final) minus Majority class          0.2382    0.1809     0.2836
+                  kNN minus Majority class          0.1355    0.0875     0.1790
 
-All steps finished in [N]s.
+All steps finished in 167s.
 ```
 
 Small differences (in the third decimal place) can come from library versions. Compare your `results/environment.txt` with ours.
