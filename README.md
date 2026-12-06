@@ -90,7 +90,3 @@ results/     written by reproduce.py
 ```
 
 Run every command from the repository root.
-
-## Repository files
-
-`CONTRIBUTIONS.md`, `AI_USE.md` and `LICENSE` [still need to be added].
